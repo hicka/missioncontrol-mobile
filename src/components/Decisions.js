@@ -136,7 +136,9 @@ export function Decision({ i, agents, nav }) {
             </>
           )}
         </Txt>
-        {!!i.reason && <Txt size={13} color={T.text3} style={{ marginTop: 4 }}>Held because: {i.reason}</Txt>}
+        {/* What the agent says the step is for. A claim, so it carries the name of whoever made it. */}
+        {!!i.request && <Txt size={13.5} color={T.text} style={{ marginTop: 6 }}><Txt size={13.5} color={T.text3}>{who} says: </Txt>{i.request}</Txt>}
+        {!!i.reason && <Txt size={13} color={T.text3} style={{ marginTop: 4 }}>Held because {i.reason}.</Txt>}
         <Prior prior={i.prior} />
       </>
     );
